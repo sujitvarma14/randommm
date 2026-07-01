@@ -7,18 +7,18 @@ export default function Contact() {
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
   const [message, setMessage] = useState<string>("");
+  const [tier, setTier] = useState<string>("collector");
   const [isSending, setIsSending] = useState<boolean>(false);
   const [isSent, setIsSent] = useState<boolean>(false);
  
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !phone || !message) {
-      alert("Please fill in all details before submitting.");
+      alert("Please fill in all credentials before dispatching secure inquiry.");
       return;
     }
  
     setIsSending(true);
-    // Simulate secure API submit
     setTimeout(() => {
       setIsSending(false);
       setIsSent(true);
@@ -35,56 +35,57 @@ export default function Contact() {
  
   return (
     <section
-      id="contact"
-      className="py-20 px-4 md:px-16 bg-[#EEF0F8] transition-colors duration-300"
-      style={{ fontFamily: '"DM Sans", sans-serif' }}
+      id="concierge-inquiry"
+      className="py-24 bg-[#0e0b08] text-cream border-t border-outline/20"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="container mx-auto px-margin-mobile md:px-margin-desktop">
         {/* Main 2-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
           
-          {/* LEFT COLUMN: Mail Us Form Card */}
+          {/* LEFT COLUMN: Encrypted Registry Form */}
           <div
-            id="mail-us-card"
-            className="bg-white rounded-2xl border border-[#0F1A3C]/10 p-8 md:p-10 shadow-[0_10px_30px_rgba(15,26,60,0.04)] flex flex-col justify-between min-h-[550px]"
+            className="bg-surface border border-outline/25 p-8 md:p-10 flex flex-col justify-between min-h-[580px]"
           >
             {/* Header Content */}
-            <div className="mb-6">
-              <h2 className="font-extrabold text-2xl md:text-3xl text-[#0F1A3C] mb-2 flex items-center gap-3">
-                <i className="fa-regular fa-envelope text-[#0D7A6A] text-2xl md:text-3xl"></i>
-                Mail Us
+            <div className="mb-8">
+              <div className="inline-flex items-center gap-3 mb-4">
+                <span className="w-6 h-[1px] bg-gold"></span>
+                <span className="text-[9px] tracking-[0.4em] text-gold font-sans font-semibold uppercase">
+                  Encrypted Dispatch
+                </span>
+              </div>
+              <h2 className="text-2xl md:text-3xl text-cream font-serif mb-2">
+                THE CONCIERGE PIPELINE
               </h2>
-              <p className="text-sm font-semibold text-[#0F1A3C]/60 leading-relaxed italic">
-                Fill in your details and we will get back to you promptly.
+              <p className="text-[10px] tracking-[0.25em] text-cream/40 font-sans uppercase">
+                Securely transmit your parameters directly to Prashant at Govinda Properties.
               </p>
             </div>
  
-            {/* Conditional Rendering: Success Confirmation OR Form Content */}
+            {/* Conditional Success or Form */}
             {isSent ? (
-              <div id="contact-success-container" className="flex-grow flex flex-col items-center justify-center text-center p-6 animate-fade-in">
-                <div className="w-16 h-16 bg-[#EEF8F6] text-[#0D7A6A] rounded-full flex items-center justify-center mb-6 border border-[#0D7A6A]/10 shadow-sm">
-                  <i className="fa-solid fa-circle-check text-3xl"></i>
+              <div className="flex-grow flex flex-col items-center justify-center text-center p-6 animate-fade-in">
+                <div className="w-12 h-12 border border-gold text-gold rounded-none flex items-center justify-center mb-6 shadow-sm">
+                  <span className="text-xl">♦</span>
                 </div>
-                <h3 className="font-bold text-2xl text-[#0F1A3C] mb-3">Message Submitted!</h3>
-                <p className="text-sm text-[#0F1A3C]/75 max-w-sm mb-8 leading-relaxed font-semibold">
-                  Thank you, <span className="text-[#0D7A6A] font-extrabold">{name}</span>. Your inquiry has been securely received by Trident Advanced Dental Care. We will be in touch shortly.
+                <h3 className="font-serif text-2xl text-cream mb-4">Dispatch Transmitted</h3>
+                <p className="text-xs text-cream/70 max-w-sm mb-8 leading-relaxed font-sans font-light tracking-widest">
+                  Thank you, client <span className="text-gold font-bold">{name}</span>. Your parameters have been securely received by Prashant and the Govinda Properties team. We will make contact shortly.
                 </p>
                 <button
-                  id="contact-reset-btn"
                   onClick={handleReset}
-                  className="bg-[#0F1A3C] hover:bg-[#0F1A3C]/90 text-white font-bold text-sm px-6 py-3 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer flex items-center gap-2"
+                  className="border border-gold hover:bg-gold hover:text-ink text-gold font-sans font-bold text-[9px] tracking-[0.2em] px-6 py-3.5 transition-all uppercase"
                 >
-                  <i className="fa-solid fa-arrow-rotate-left"></i>
-                  Send Another Message
+                  Dispatch Another Inquiry
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex-grow flex flex-col justify-between space-y-6">
+              <form onSubmit={handleSubmit} className="flex-grow flex flex-col justify-between space-y-6 text-left">
                 <div className="space-y-4">
-                  {/* Name field - Full Width */}
+                  {/* Name field */}
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-bold text-[#0F1A3C] mb-2">
-                      Your Name
+                    <label htmlFor="contact-name" className="block text-[9px] tracking-[0.25em] font-sans font-semibold text-cream/50 uppercase mb-2">
+                      Full Name Credentials
                     </label>
                     <input
                       id="contact-name"
@@ -92,16 +93,16 @@ export default function Contact() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Enter full name"
-                      className="w-full px-4 py-3 rounded-xl border border-[#0F1A3C]/15 focus:outline-none focus:border-[#0D7A6A] focus:ring-2 focus:ring-[#0D7A6A]/15 transition-all text-sm font-semibold text-[#0F1A3C] bg-white"
+                      placeholder="Enter legal identity"
+                      className="w-full px-4 py-3 border border-outline/35 bg-ink text-cream text-xs font-sans tracking-widest placeholder:text-cream/20 focus:outline-none focus:border-gold rounded-none"
                     />
                   </div>
  
-                  {/* Email & Phone side-by-side (50/50) */}
+                  {/* Email & Phone */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="contact-email" className="block text-xs font-bold text-[#0F1A3C] mb-2">
-                        Email Address
+                      <label htmlFor="contact-email" className="block text-[9px] tracking-[0.25em] font-sans font-semibold text-cream/50 uppercase mb-2">
+                        Secure Digital Mail
                       </label>
                       <input
                         id="contact-email"
@@ -109,13 +110,13 @@ export default function Contact() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="name@example.com"
-                        className="w-full px-4 py-3 rounded-xl border border-[#0F1A3C]/15 focus:outline-none focus:border-[#0D7A6A] focus:ring-2 focus:ring-[#0D7A6A]/15 transition-all text-sm font-semibold text-[#0F1A3C] bg-white"
+                        placeholder="client@govindaproperties.com"
+                        className="w-full px-4 py-3 border border-outline/35 bg-ink text-cream text-xs font-sans tracking-widest placeholder:text-cream/20 focus:outline-none focus:border-gold rounded-none"
                       />
                     </div>
                     <div>
-                      <label htmlFor="contact-phone" className="block text-xs font-bold text-[#0F1A3C] mb-2">
-                        Phone Number
+                      <label htmlFor="contact-phone" className="block text-[9px] tracking-[0.25em] font-sans font-semibold text-cream/50 uppercase mb-2">
+                        Telephone Node
                       </label>
                       <input
                         id="contact-phone"
@@ -123,49 +124,65 @@ export default function Contact() {
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="Enter 10-digit number"
-                        className="w-full px-4 py-3 rounded-xl border border-[#0F1A3C]/15 focus:outline-none focus:border-[#0D7A6A] focus:ring-2 focus:ring-[#0D7A6A]/15 transition-all text-sm font-semibold text-[#0F1A3C] bg-white"
+                        placeholder="Enter secure line"
+                        className="w-full px-4 py-3 border border-outline/35 bg-ink text-cream text-xs font-sans tracking-widest placeholder:text-cream/20 focus:outline-none focus:border-gold rounded-none"
                       />
                     </div>
                   </div>
- 
-                  {/* Message field - Full Width */}
+
+                  {/* Wealth Level */}
                   <div>
-                    <label htmlFor="contact-msg" className="block text-xs font-bold text-[#0F1A3C] mb-2">
-                      Message / Inquiry
+                    <label htmlFor="contact-tier" className="block text-[9px] tracking-[0.25em] font-sans font-semibold text-cream/50 uppercase mb-2">
+                      Advisory Request Level
+                    </label>
+                    <select
+                      id="contact-tier"
+                      value={tier}
+                      onChange={(e) => setTier(e.target.value)}
+                      className="w-full px-4 py-3 border border-outline/35 bg-ink text-cream text-xs font-sans tracking-widest focus:outline-none focus:border-gold rounded-none cursor-pointer"
+                    >
+                      <option value="collector">Private Home / Flat Hunter</option>
+                      <option value="sovereign">Commercial Developer & Warehouse Placements</option>
+                      <option value="legacy">Institutional Real Estate Investment Portfolios</option>
+                    </select>
+                  </div>
+ 
+                  {/* Message field */}
+                  <div>
+                    <label htmlFor="contact-msg" className="block text-[9px] tracking-[0.25em] font-sans font-semibold text-cream/50 uppercase mb-2">
+                      Inquiry Details
                     </label>
                     <textarea
                       id="contact-msg"
                       required
-                      rows={4}
+                      rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="How can we help you today?"
-                      className="w-full px-4 py-3 rounded-xl border border-[#0F1A3C]/15 focus:outline-none focus:border-[#0D7A6A] focus:ring-2 focus:ring-[#0D7A6A]/15 transition-all text-sm font-semibold text-[#0F1A3C] bg-white resize-none"
+                      placeholder="Specify your budget, location preferences, or land size requirements across Hyderabad..."
+                      className="w-full px-4 py-3 border border-outline/35 bg-ink text-cream text-xs font-sans tracking-widest placeholder:text-cream/20 focus:outline-none focus:border-gold rounded-none resize-none"
                     />
                   </div>
                 </div>
  
-                {/* Submit button with Send Arrow Icon */}
+                {/* Submit button */}
                 <div className="pt-2">
                   <button
-                    id="contact-submit"
                     type="submit"
                     disabled={isSending}
-                    className="w-full bg-[#0F1A3C] hover:bg-[#0F1A3C]/90 text-white py-4 rounded-xl font-bold text-sm transition-all shadow-md active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer"
+                    className="w-full bg-gold hover:bg-gold/95 text-ink font-sans font-bold text-[10px] tracking-[0.25em] uppercase py-4 transition-all duration-300 active:scale-95 flex items-center justify-center gap-2"
                   >
                     {isSending ? (
                       <>
-                        <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+                        <svg className="animate-spin h-4 w-4 text-ink" fill="none" viewBox="0 0 24 24">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                        <span>Sending Message...</span>
+                        <span>Transmitting Coordinates...</span>
                       </>
                     ) : (
                       <>
-                        <span>Submit Message</span>
-                        <i className="fa-solid fa-paper-plane text-xs align-middle"></i>
+                        <span>Transmit Secure Parameters</span>
+                        <span className="text-[12px]">♦</span>
                       </>
                     )}
                   </button>
@@ -174,55 +191,79 @@ export default function Contact() {
             )}
           </div>
  
-          {/* RIGHT COLUMN: Clickable Google Maps Card */}
-          <a
-            id="google-maps-card"
-            href="https://maps.app.goo.gl/D1gAmjUPd4xGMQLAA"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block bg-white rounded-2xl border border-[#0F1A3C]/10 p-8 md:p-10 shadow-[0_10px_30px_rgba(15,26,60,0.04)] relative overflow-hidden flex flex-col justify-between min-h-[550px] transition-all hover:shadow-[0_15px_40px_rgba(15,26,60,0.08)] cursor-pointer"
+          {/* RIGHT COLUMN: Global Private Desks */}
+          <div
+            className="bg-surface border border-outline/25 p-8 md:p-10 flex flex-col justify-between min-h-[580px] text-left"
           >
             {/* Header Content */}
             <div className="mb-4">
-              <h2 className="font-extrabold text-2xl md:text-3xl text-[#0F1A3C] mb-2 flex items-center gap-3">
-                <i className="fa-solid fa-map-pin text-[#0D7A6A] text-2xl md:text-3xl"></i>
-                Find Us on the Map
+              <div className="inline-flex items-center gap-3 mb-4">
+                <span className="w-6 h-[1px] bg-gold"></span>
+                <span className="text-[9px] tracking-[0.4em] text-gold font-sans font-semibold uppercase">
+                  Global Coordinates
+                </span>
+              </div>
+              <h2 className="text-2xl md:text-3xl text-cream font-serif mb-2">
+                PRIVATE ESTABLISHMENTS
               </h2>
-              <p className="text-sm font-semibold text-[#0F1A3C]/60 leading-relaxed italic">
-                Trident Advanced Dental Care, KPHB 9th Phase, Kukatpally.
+              <p className="text-[10px] tracking-[0.25em] text-cream/40 font-sans uppercase">
+                Physical ledger review locations by invitation only.
               </p>
             </div>
  
-            {/* Maps Iframe Container */}
-            <div className="flex-1 w-full rounded-xl overflow-hidden relative border border-[#0F1A3C]/10 bg-slate-100 min-h-[280px]">
-              {/* Iframe set to pointer-events-none so clicking bubbles up to the parent card anchor <a> */}
-              <iframe
-                src="https://maps.google.com/maps?q=Trident%20Advanced%20Dental%20Care,%20KPHB%209th%20Phase,%20Kukatpally&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="100%"
-                className="w-full h-full border-0 pointer-events-none absolute inset-0"
-                loading="lazy"
-                title="Trident Dental Office Map Location"
-              ></iframe>
- 
-              {/* Hover Teal Overlay with External Link Icon */}
-              <div className="absolute inset-0 bg-[#0F1A3C]/40 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
-                <span className="bg-[#0D7A6A] hover:bg-[#0D7A6A]/95 text-white font-extrabold text-xs px-5 py-3.5 rounded-xl shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2">
-                  <span>Open in Google Maps</span>
-                  <i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            {/* Address points list */}
+            <div className="flex-grow space-y-8 py-4">
+              <div>
+                <span className="text-[9px] tracking-[0.25em] text-gold font-sans font-bold uppercase block mb-2">
+                  // HEAD OFFICE LOCATION
                 </span>
+                <p className="text-xs text-cream font-serif leading-relaxed mb-1">
+                  Block-A 1, Prajapati House, 57/A/308,<br />
+                  Kondapur, Sri Ram Nagar, Gachibowli,<br />
+                  Hyderabad, Telangana – 500084
+                </p>
+                <p className="text-[9px] font-sans tracking-[0.2em] text-cream/50 uppercase">
+                  Sri Ram Nagar Circle // Desk: +91 40 4880 2233
+                </p>
+              </div>
+
+              <div className="w-full h-[1px] bg-outline/20"></div>
+
+              <div>
+                <span className="text-[9px] tracking-[0.25em] text-gold font-sans font-bold uppercase block mb-2">
+                  // ADVISORY DESK HOURS
+                </span>
+                <p className="text-xs text-cream font-serif leading-relaxed mb-1">
+                  Opens 8:00 AM Daily
+                </p>
+                <p className="text-[9px] font-sans tracking-[0.2em] text-cream/50 uppercase">
+                  Available for Site Placements & Property Viewings
+                </p>
+              </div>
+
+              <div className="w-full h-[1px] bg-outline/20"></div>
+
+              <div>
+                <span className="text-[9px] tracking-[0.25em] text-gold font-sans font-bold uppercase block mb-2">
+                  // KEY BROKER CONTACT
+                </span>
+                <p className="text-xs text-cream font-serif leading-relaxed mb-1">
+                  Prashant, Managing Steward
+                </p>
+                <p className="text-[9px] font-sans tracking-[0.2em] text-cream/50 uppercase">
+                  Direct Line // prashant@govindaproperties.com
+                </p>
               </div>
             </div>
  
             {/* Footer row directions indicator */}
-            <div className="mt-6 pt-4 border-t border-[#0F1A3C]/10 flex items-center justify-between text-sm font-bold text-[#0D7A6A]">
-              <span className="text-[#0F1A3C]/75">Tap to get directions</span>
-              <span className="flex items-center gap-1.5 transition-transform duration-300 group-hover:translate-x-1">
-                Google Maps
-                <i className="fa-solid fa-arrow-right text-xs"></i>
+            <div className="pt-6 border-t border-outline/20 flex items-center justify-between text-[9px] font-sans tracking-[0.25em] text-gold uppercase">
+              <span className="text-cream/45">Verified Agency Directory</span>
+              <span className="flex items-center gap-1.5 font-bold">
+                HYDERABAD REGISTRY ♦ ACTIVE
               </span>
             </div>
-          </a>
+          </div>
  
         </div>
       </div>

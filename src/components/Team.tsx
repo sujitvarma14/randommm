@@ -2,104 +2,109 @@
 
 import React from "react";
 
-interface Doctor {
+interface Steward {
   name: string;
   role: string;
-  specialty: string;
-  education: string;
+  focus: string;
+  credentials: string;
   experience: string;
-  avatarChar: string;
-  colorClass: string;
+  initials: string;
 }
 
 export default function Team() {
-  const doctors: Doctor[] = [
+  const stewards: Steward[] = [
     {
-      name: "Dr. Sireesha",
-      role: "Chief Orthodontist",
-      specialty: "Invisalign Certified, Dentofacial Orthopedics",
-      education: "M.D.S. (Orthodontics)",
-      experience: "12+ Years Experience",
-      avatarChar: "S",
-      colorClass: "bg-secondary-container text-secondary"
+      name: "Julian Vane",
+      role: "Founding Steward",
+      focus: "Super-prime acquisitions, private client advocacy, European waterfront properties.",
+      credentials: "20+ Years Legacy / Monaco & London Focus",
+      experience: "Brokerage",
+      initials: "JV",
     },
     {
-      name: "Dr. Abhinav",
-      role: "Implantologist & Prosthodontist",
-      specialty: "Digital Guided Implants, Full Mouth Reconstruction",
-      education: "M.D.S. (Prosthodontics)",
-      experience: "10+ Years Experience",
-      avatarChar: "A",
-      colorClass: "bg-primary-container text-secondary-fixed"
+      name: "Elena Rostova",
+      role: "Principal Architect",
+      focus: "Sculptural monolith architecture, sustainable green roofs, cantilevered cliffside engineering.",
+      credentials: "Harvard GSD Alumna / Architectural Digest 100",
+      experience: "Design",
+      initials: "ER",
     },
     {
-      name: "Dr. Niharika",
-      role: "Cosmetic & General Dentist",
-      specialty: "Smile Design, Porcelain Veneers, Root Canals",
-      education: "B.D.S., Cosmetic Dentistry Fellow",
-      experience: "8+ Years Experience",
-      avatarChar: "N",
-      colorClass: "bg-teal-100 text-teal-800"
-    }
+      name: "Lucas Thorne",
+      role: "Global Wealth Liaison",
+      focus: "Structured private registry transactions, multi-jurisdictional taxation, art collection vaults.",
+      credentials: "Former Director of Sotheby's Private Sales",
+      experience: "Registry",
+      initials: "LT",
+    },
   ];
 
   return (
-    <section id="team" className="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low transition-colors duration-300">
-      <div className="max-w-7xl mx-auto">
+    <section id="team" className="py-24 bg-surface border-t border-outline/20">
+      <div className="container mx-auto px-margin-mobile md:px-margin-desktop">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-extrabold text-3xl md:text-4xl text-primary mb-4 tracking-tight">
-            Meet Our Specialists
+        <div className="max-w-2xl mb-20 text-left">
+          <div className="inline-flex items-center gap-3 mb-4">
+            <span className="w-6 h-[1px] bg-gold"></span>
+            <span className="text-[10px] tracking-[0.4em] text-gold font-sans font-semibold uppercase">
+              The Stewards
+            </span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl text-cream font-serif mb-6 leading-tight">
+            TRUSTED PARTNERS & <br />
+            <span className="italic font-light">ADVISORS</span>
           </h2>
-          <p className="font-medium text-sm md:text-base text-on-surface-variant max-w-xl mx-auto leading-relaxed">
-            Our team of highly qualified, compassionate dentists combines years of clinical expertise with advanced technology.
+          <p className="text-xs md:text-sm text-cream/60 font-sans font-light tracking-widest leading-relaxed">
+            A discreet team of globally recognized real estate stewards, master architects, and wealth liaisons facilitating seamless estate handovers.
           </p>
         </div>
 
-        {/* Doctor Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-          {doctors.map((doc, idx) => (
+        {/* Stewards Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {stewards.map((steward, idx) => (
             <div
               key={idx}
-              className="bg-white dark:bg-surface-container-lowest rounded-3xl p-8 hover:shadow-xl transition-all duration-300 border border-secondary/5 flex flex-col justify-between group"
+              className="bg-ink border border-outline/25 p-8 flex flex-col justify-between group hover:border-gold/40 transition-all duration-500 rounded-none relative"
             >
               <div>
-                {/* Doctor Avatar Placeholder */}
-                <div className={`w-20 h-20 rounded-3xl ${doc.colorClass} flex items-center justify-center font-extrabold text-3xl mb-6 shadow-sm group-hover:scale-105 duration-300 transition-transform`}>
-                  {doc.avatarChar}
+                {/* Steward Initials Block (Luxury Emblem Style) */}
+                <div className="w-16 h-16 border border-gold/30 text-gold flex items-center justify-center font-serif text-lg mb-8 group-hover:bg-gold/10 group-hover:border-gold transition-all duration-500">
+                  {steward.initials}
                 </div>
 
                 {/* Info */}
-                <span className="inline-block bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-xs font-bold mb-3 uppercase tracking-wider">
-                  {doc.role}
+                <span className="text-[9px] tracking-[0.3em] text-gold font-sans font-semibold uppercase mb-3 block">
+                  {steward.role}
                 </span>
-                <h3 className="font-bold text-xl text-primary mb-1">{doc.name}</h3>
-                <p className="text-secondary font-semibold text-xs mb-4">{doc.education}</p>
+                
+                <h3 className="text-xl md:text-2xl text-cream font-serif mb-2 group-hover:text-gold transition-colors duration-300">
+                  {steward.name}
+                </h3>
+                
+                <p className="text-[10px] text-cream/45 font-sans font-medium tracking-widest mb-6">
+                  {steward.credentials}
+                </p>
 
-                <div className="h-[1px] bg-outline-variant/30 my-4" />
+                <div className="h-[1px] bg-outline/20 my-6" />
 
-                <p className="font-medium text-sm text-on-surface-variant mb-2 leading-relaxed">
-                  <span className="font-bold text-on-surface">Focus: </span>
-                  {doc.specialty}
+                <p className="text-xs text-cream/70 font-sans font-light tracking-widest leading-relaxed mb-6">
+                  <span className="font-bold text-cream">Domain: </span>
+                  {steward.focus}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between text-xs font-semibold text-on-surface-variant">
+              {/* Bottom Metadata bar */}
+              <div className="mt-8 flex items-center justify-between text-[10px] font-sans tracking-widest text-cream/40 uppercase pt-4 border-t border-outline/10">
                 <span className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-secondary text-sm">schedule</span>
-                  {doc.experience}
+                  <span className="w-1.5 h-1.5 rounded-full bg-gold/50"></span>
+                  {steward.experience}
                 </span>
+                
                 <button
-                  onClick={() => {
-                    const target = document.querySelector("#booking");
-                    if (target) {
-                      const offset = target.getBoundingClientRect().top + window.pageYOffset - 64;
-                      window.scrollTo({ top: offset, behavior: "smooth" });
-                    }
-                  }}
-                  className="text-secondary hover:text-secondary/80 flex items-center gap-1 font-bold cursor-pointer hover:gap-2 transition-all"
+                  onClick={() => alert(`Initiating direct private line to Steward ${steward.name}.`)}
+                  className="text-gold hover:text-gold/80 flex items-center gap-1 font-bold cursor-pointer transition-all uppercase text-[9px] tracking-[0.2em]"
                 >
-                  Book Consult <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                  Connect Desk
                 </button>
               </div>
             </div>
